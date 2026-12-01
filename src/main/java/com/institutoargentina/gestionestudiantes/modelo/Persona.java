@@ -8,13 +8,23 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Id;
 import jakarta.persistence.Column;
 
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.SequenceGenerator; 	
+
 @Entity
 @Table(name = "persona")
 public class Persona {
 
-    @Id
-    @Column(name = "id_persona")
-    private Integer idPersona;
+	@Id
+	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "persona_seq")
+	@SequenceGenerator(
+	    name = "persona_seq",
+	    sequenceName = "persona_id_persona_seq",
+	    allocationSize = 1
+	)
+	@Column(name = "id_persona")
+	private Integer idPersona;
 
     @Column(name = "dni")
     private String dni;
